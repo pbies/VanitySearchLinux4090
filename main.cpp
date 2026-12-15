@@ -24,6 +24,7 @@
 #include <stdexcept>
 #include "hash/sha512.h"
 #include "hash/sha256.h"
+#include <stdint.h>
 
 #define RELEASE "1.19"
 

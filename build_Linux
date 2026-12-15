@@ -1,2 +1,5 @@
+#!/usr/bin/env bash
+clear
 make clean
 make gpu=1 CCAP=8.9 all
+>&2 printf '\a'

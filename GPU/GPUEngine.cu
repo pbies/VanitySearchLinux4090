@@ -154,6 +154,8 @@ int _ConvertSMVer2Cores(int major, int minor) {
       {0x70,  64},
       {0x72,  64},
       {0x75,  64},
+      {0x86, 128},
+      {0x89, 128},
       {-1, -1} };
 
   int index = 0;
@@ -328,11 +330,13 @@ void GPUEngine::PrintCudaInfo() {
 
     cudaDeviceProp deviceProp;
     cudaGetDeviceProperties(&deviceProp, i);
+    int computeMode = 0;
+    cudaDeviceGetAttribute(&computeMode, cudaDevAttrComputeMode, i);
     printf("GPU #%d %s (%dx%d cores) (Cap %d.%d) (%.1f MB) (%s)\n",
       i,deviceProp.name,deviceProp.multiProcessorCount,
       _ConvertSMVer2Cores(deviceProp.major, deviceProp.minor),
       deviceProp.major, deviceProp.minor,(double)deviceProp.totalGlobalMem/1048576.0,
-      sComputeMode[deviceProp.computeMode]);
+      sComputeMode[computeMode]);
 
   }
 

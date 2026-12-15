@@ -18,8 +18,8 @@
 #ifndef TIMERH
 #define TIMERH
 
-#include <time.h>
 #include <stdint.h>
+#include <time.h>
 #include <string>
 #ifdef WIN64
 #include <windows.h>
